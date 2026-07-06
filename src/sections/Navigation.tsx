@@ -93,13 +93,13 @@ export default function Navigation({ onNavigate }: NavigationProps) {
             className="flex items-center justify-center w-9 h-9 rounded-lg transition-all duration-300"
             style={{
               border: '1px solid hsl(var(--border))',
+              color: 'hsl(var(--foreground))',
+              fontFamily: "'Space Grotesk', sans-serif",
+              fontWeight: 600,
+              fontSize: '18px',
             }}
           >
-            <img
-              src={mounted && theme === 'dark' ? '/dark-logo.png' : '/logo.png'}
-              alt="Punit Mistry"
-              className="w-7 h-7 object-contain"
-            />
+            PM
           </button>
 
           {/* Desktop Nav */}
