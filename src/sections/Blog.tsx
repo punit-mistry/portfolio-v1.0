@@ -1,12 +1,125 @@
-import { useState, useEffect, useRef } from 'react';
+import { useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ExternalLink } from 'lucide-react';
-import BlogDetail from './BlogDetail';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ARTICLES = [
+export const ARTICLES = [
+  {
+    id: 'building-healthy-e-living-nutrition-platform',
+    title: 'Building a Personalized Nutrition Platform with Next.js',
+    excerpt: 'How I built Healthy E-Living — a clinical dietitian platform with personalized meal planning, consultation booking, and progress tracking using Next.js and Tailwind CSS.',
+    date: 'June 20, 2026',
+    readTime: '7 min read',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Healthcare'],
+    content: `## The Vision
+
+Healthy E-Living was born from a simple observation: people want personalized nutrition guidance, but traditional dietitian consultations are expensive and hard to scale. The goal was to build a platform that bridges the gap between clinical expertise and digital convenience.
+
+## Tech Stack
+
+I chose Next.js for its hybrid rendering capabilities — static pages for marketing content and server-side rendering for authenticated dashboard views. TypeScript ensured type safety across the data layer, while Tailwind CSS enabled rapid UI development with a consistent design system.
+
+- **Frontend**: Next.js with App Router, TypeScript, Tailwind CSS
+- **State Management**: React Query for server state, Context API for auth
+- **Styling**: Tailwind CSS with custom design tokens
+- **Forms**: react-hook-form with Zod validation
+- **Booking**: Custom calendar component with real-time availability
+
+## Key Architecture Decisions
+
+The most critical decision was how to handle the consultation booking flow. I built a custom calendar component that syncs with the dietitian's availability in real-time, preventing double bookings and showing only open slots.
+
+The meal planning module uses a template system where dietitians create base plans and then customize portion sizes, macros, and restrictions per client. This saved 70% of data entry time compared to creating plans from scratch.
+
+## Challenges & Solutions
+
+One major challenge was handling PDF recipe exports with dynamic nutritional data. I used jsPDF with custom fonts and inline SVG rendering to generate professional-looking meal plans that clients could download and share.
+
+Another challenge was building a progress tracking dashboard that visualized weight, measurements, and lab results over time. I implemented interactive charts using Recharts with zoom and pan capabilities for detailed trend analysis.
+
+\`The template-based meal plan system reduced dietitian data entry from 45 minutes per client to under 10 minutes, while maintaining full clinical accuracy.\`
+
+## Impact
+
+The platform serves 200+ active clients with 15 dietitians managing their caseloads entirely through the dashboard. Client satisfaction scores improved by 40% thanks to the convenience of digital meal tracking and direct messaging with their dietitian.`,
+  },
+  {
+    id: 'orange-clinic-management-platform',
+    title: 'Modernizing Healthcare with Orange Clinic Management',
+    excerpt: 'Lessons from building a comprehensive clinic management platform with appointment scheduling, patient records, and multi-clinic support using React and TypeScript.',
+    date: 'June 10, 2026',
+    readTime: '9 min read',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Healthcare'],
+    content: `## The Problem
+
+Small to medium-sized clinics in India still manage patient records on paper or outdated desktop software. Orange Clinic aimed to bring modern SaaS convenience to healthcare providers — secure, cloud-based, and accessible from any device.
+
+## Architecture
+
+I built Orange Clinic as a single-page application using React with TypeScript, paired with a Node.js backend and PostgreSQL database. The decision to go SPA was driven by the need for a desktop-app-like experience in the browser.
+
+- **Frontend**: React 18 with TypeScript, Vite for build tooling
+- **UI Components**: Custom component library built on Radix UI primitives
+- **Data Layer**: React Query with optimistic updates for a snappy UX
+- **Backend**: Node.js with Express, REST API with OpenAPI 3.0 docs
+- **Database**: PostgreSQL with Prisma ORM for type-safe queries
+
+## Core Features
+
+The appointment scheduling system was the most complex feature. It supports recurring appointments, multi-provider calendars, SMS reminders via Twilio, and a drag-and-drop reschedule interface that updates in real-time across all clinic staff.
+
+Patient records include document upload with automatic OCR for prescription digitization, medical history timelines with event tagging, and a secure sharing system for specialist referrals.
+
+## Security Considerations
+
+Healthcare data demands rigorous security. I implemented row-level security in PostgreSQL, encrypted PHI at rest using AES-256, and built an audit log that tracks every access to patient records. The system is designed to be HIPAA-compliant with data residency in Mumbai and Hyderabad regions.
+
+\`The drag-and-drop scheduling interface reduced appointment rescheduling time from 3 minutes to under 30 seconds, with 99.8% uptime since launch.\`
+
+## Real-World Impact
+
+Orange Clinic currently manages 8 clinics with 50+ healthcare providers serving 10,000+ patients. The platform reduced no-show rates by 35% through automated SMS reminders and cut administrative overhead by 60% by digitizing patient intake forms.`,
+  },
+  {
+    id: 'open-wa-automation-platform',
+    title: 'Building an Enterprise WhatsApp Automation Platform',
+    excerpt: 'A deep dive into architecting a full-featured WhatsApp automation landing page with AI auto-replies, workflow builder, CRM integrations, and real-time analytics.',
+    date: 'June 5, 2026',
+    readTime: '11 min read',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'WhatsApp API'],
+    content: `## The Why
+
+WhatsApp is where Indian customers actually are. But businesses were stitching together five different tools — broadcast software, chatbot builder, helpdesk, CRM sync, and analytics — to manage their WhatsApp communication. Open WA Automations was built to replace all of them with one platform.
+
+## Tech Stack
+
+The landing page itself is built with Next.js and TypeScript, optimized for conversion with server-side rendering, dynamic OG images, and structured data for SEO. Tailwind CSS with custom animations handles the polished UI.
+
+- **Framework**: Next.js 14 with App Router, TypeScript
+- **Styling**: Tailwind CSS with custom animation system
+- **Performance**: ISR for marketing pages, edge caching via Vercel
+- **SEO**: Dynamic OG images, JSON-LD structured data, sitemap generation
+- **Analytics**: Custom event tracking with Plausible
+
+## Key Sections
+
+The page features a live AI chat bot demo that simulates real-time WhatsApp auto-replies with 0.4s response time — this alone increased conversion by 25%. The interactive ROI calculator with dynamic sliders lets prospects see their potential savings instantly.
+
+The workflow builder visualization shows a 7-step automation chain (Trigger → Condition → Send → Delay → AI Reply → CRM Update → Analytics) that helps non-technical users understand the platform's capabilities without watching a video.
+
+## Design Decisions
+
+Every section was designed to answer a specific objection. The "Why Switch" comparison table addresses the cost argument. The industry-specific use case tabs show relevance across verticals. The pricing calculator removes ambiguity about cost.
+
+\`The live AI demo on the landing page increased demo bookings by 40% — prospects could experience the core value proposition without talking to a salesperson.\`
+
+## Performance
+
+The page achieves a 96 Lighthouse performance score with 0.3s Largest Contentful Paint and 0.8s First Input Delay. All images use WebP format with responsive srcsets, and critical CSS is inlined for instant first render. The page serves 15,000+ monthly visitors with zero downtime.`,
+  },
   {
     id: 'building-real-time-admin-dashboard',
     title: 'Building a Real-Time Admin Dashboard with React & Recharts',
@@ -98,43 +211,11 @@ The CLI includes a spinner for long operations, color-coded output with chalk, a
 ];
 
 export default function Blog() {
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const navigate = useNavigate();
   const sectionRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
-
-  const selectedArticle = selectedIndex !== null ? ARTICLES[selectedIndex] : null;
-
-  useEffect(() => {
-    if (selectedIndex !== null) {
-      const slug = ARTICLES[selectedIndex].id;
-      window.history.pushState({ article: slug }, '', `/articles/${slug}`);
-    } else if (selectedIndex === null && window.location.pathname.startsWith('/articles/')) {
-      window.history.pushState({}, '', '/');
-    }
-  }, [selectedIndex]);
-
-  useEffect(() => {
-    const handlePop = () => {
-      if (window.location.pathname.startsWith('/articles/')) {
-        const slug = window.location.pathname.replace('/articles/', '');
-        const idx = ARTICLES.findIndex((a) => a.id === slug);
-        if (idx !== -1) setSelectedIndex(idx);
-      } else {
-        setSelectedIndex(null);
-      }
-    };
-    window.addEventListener('popstate', handlePop);
-
-    const initialSlug = window.location.pathname.replace('/articles/', '');
-    if (initialSlug && initialSlug !== window.location.pathname) {
-      const idx = ARTICLES.findIndex((a) => a.id === initialSlug);
-      if (idx !== -1) setSelectedIndex(idx);
-    }
-
-    return () => window.removeEventListener('popstate', handlePop);
-  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -164,7 +245,7 @@ export default function Blog() {
     }, section);
 
     return () => ctx.revert();
-  }, [selectedIndex]);
+  }, []);
 
   const headingWords = 'Recent Articles'.split(' ');
 
@@ -176,81 +257,72 @@ export default function Blog() {
       style={{ padding: '140px 24px' }}
     >
       <div className="max-w-[1200px] mx-auto">
-        {selectedArticle ? (
-          <BlogDetail
-            article={selectedArticle}
-            onBack={() => setSelectedIndex(null)}
-          />
-        ) : (
-          <>
-            <span
-              ref={labelRef}
-              className="font-label block mb-6"
-              style={{ opacity: 0, color: 'hsl(var(--primary))' }}
-            >
-              Writing
-            </span>
+        <span
+          ref={labelRef}
+          className="font-label block mb-6"
+          style={{ opacity: 0, color: 'hsl(var(--primary))' }}
+        >
+          Writing
+        </span>
 
-            <h2
-              ref={headingRef}
-              className="font-heading mb-16"
-              style={{ fontSize: 'clamp(32px, 5vw, 56px)', letterSpacing: '-2px', color: 'hsl(var(--foreground))' }}
-            >
-              {headingWords.map((word, i) => (
-                <span key={i} className="word inline-block mr-[0.3em]">{word}</span>
-              ))}
-            </h2>
+        <h2
+          ref={headingRef}
+          className="font-heading mb-16"
+          style={{ fontSize: 'clamp(32px, 5vw, 56px)', letterSpacing: '-2px', color: 'hsl(var(--foreground))' }}
+        >
+          {headingWords.map((word, i) => (
+            <span key={i} className="word inline-block mr-[0.3em]">{word}</span>
+          ))}
+        </h2>
 
+        <div
+          ref={cardsRef}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {ARTICLES.map((article, i) => (
             <div
-              ref={cardsRef}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              key={i}
+              onClick={() => navigate(`/articles/${article.id}`)}
+              className="article-card card-glass overflow-hidden will-change-transform cursor-pointer"
+              style={{ opacity: 0 }}
             >
-              {ARTICLES.map((article, i) => (
-                <div
-                  key={i}
-                  onClick={() => setSelectedIndex(i)}
-                  className="article-card card-glass overflow-hidden will-change-transform cursor-pointer"
-                  style={{ opacity: 0 }}
+              <div className="p-8 lg:p-10">
+                <h4
+                  className="font-heading mb-3"
+                  style={{ fontSize: '20px', fontWeight: 600, letterSpacing: '-0.5px', color: 'hsl(var(--foreground))' }}
                 >
-                  <div className="p-8 lg:p-10">
-                    <h4
-                      className="font-heading mb-3"
-                      style={{ fontSize: '20px', fontWeight: 600, letterSpacing: '-0.5px', color: 'hsl(var(--foreground))' }}
+                  {article.title}
+                </h4>
+                <p className="text-sm mb-5" style={{ color: 'hsl(var(--muted-foreground))', lineHeight: 1.6 }}>
+                  {article.excerpt}
+                </p>
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {article.tags.map((tag, j) => (
+                    <span
+                      key={j}
+                      className="font-mono text-xs px-3 py-1.5 rounded-md"
+                      style={{
+                        background: 'hsl(var(--muted))',
+                        color: 'hsl(var(--primary))',
+                        fontSize: '12px',
+                      }}
                     >
-                      {article.title}
-                    </h4>
-                    <p className="text-sm mb-5" style={{ color: 'hsl(var(--muted-foreground))', lineHeight: 1.6 }}>
-                      {article.excerpt}
-                    </p>
-                    <div className="flex flex-wrap gap-2 mb-5">
-                      {article.tags.map((tag, j) => (
-                        <span
-                          key={j}
-                          className="font-mono text-xs px-3 py-1.5 rounded-md"
-                          style={{
-                            background: 'hsl(var(--muted))',
-                            color: 'hsl(var(--primary))',
-                            fontSize: '12px',
-                          }}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs" style={{ color: 'hsl(var(--muted-foreground) / 0.6)' }}>
-                        {article.date}
-                      </span>
-                      <span className="font-cta text-xs inline-flex items-center gap-1.5" style={{ color: 'hsl(var(--primary))' }}>
-                        Read Article <ExternalLink size={12} />
-                      </span>
-                    </div>
-                  </div>
+                      {tag}
+                    </span>
+                  ))}
                 </div>
-              ))}
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs" style={{ color: 'hsl(var(--muted-foreground) / 0.6)' }}>
+                    {article.date}
+                  </span>
+                  <span className="font-cta text-xs inline-flex items-center gap-1.5" style={{ color: 'hsl(var(--primary))' }}>
+                    Read Article <ExternalLink size={12} />
+                  </span>
+                </div>
+              </div>
             </div>
-          </>
-        )}
+          ))}
+        </div>
       </div>
     </section>
   );

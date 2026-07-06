@@ -1,10 +1,22 @@
 import { ArrowUp } from "lucide-react";
+import { useLocation } from "react-router";
 
 interface FooterProps {
   onNavigate: (target: string) => void;
 }
 
 export default function Footer({ onNavigate }: FooterProps) {
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+
+  const handleBackToTop = () => {
+    if (isHome) {
+      onNavigate('#hero');
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   return (
     <footer
       className="relative w-full"
@@ -22,7 +34,7 @@ export default function Footer({ onNavigate }: FooterProps) {
         </span>
 
         <button
-          onClick={() => onNavigate("#hero")}
+          onClick={handleBackToTop}
           className="flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 btn-back-top md:hidden"
           aria-label="Back to top"
         >
@@ -37,7 +49,7 @@ export default function Footer({ onNavigate }: FooterProps) {
         </span>
 
         <button
-          onClick={() => onNavigate("#hero")}
+          onClick={handleBackToTop}
           className="hidden md:flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 btn-back-top"
           aria-label="Back to top"
         >

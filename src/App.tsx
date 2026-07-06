@@ -1,27 +1,34 @@
 import { useEffect, useRef, useCallback } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLowEndDevice } from '@/hooks/use-low-end-device';
 
 import Navigation from '@/sections/Navigation';
-import Hero from '@/sections/Hero';
-import About from '@/sections/About';
-import Skills from '@/sections/Skills';
-import Work from '@/sections/Work';
-import Blog from '@/sections/Blog';
-import Testimonials from '@/sections/Testimonials';
-import FAQ from '@/sections/FAQ';
-import Contact from '@/sections/Contact';
 import Footer from '@/sections/Footer';
-import SVGScrollPath from '@/components/SVGScrollPath';
+import HomePage from '@/pages/HomePage';
+import ProjectPage from '@/pages/ProjectPage';
+import ArticlePage from '@/pages/ArticlePage';
 import ScrollToTop from '@/components/ScrollToTop';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
+  const location = useLocation();
   const lenisRef = useRef<Lenis | null>(null);
   const { isLowEnd, isMobile } = useLowEndDevice();
+
+  useEffect(() => {
+    if (location.hash) {
+      const el = document.querySelector(location.hash);
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 100);
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -61,38 +68,15 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen" style={{ backgroundColor: 'hsl(var(--background))' }}>
-      {/* Colorful gradient orbs for visual interest */}
-      {!isMobile && (
-        <>
-          <div className="fixed top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full opacity-20 pointer-events-none" style={{ background: 'radial-gradient(circle, hsl(var(--accent-2)) 0%, transparent 70%)' }} />
-          <div className="fixed top-[40%] right-[-15%] w-[400px] h-[400px] rounded-full opacity-10 pointer-events-none" style={{ background: 'radial-gradient(circle, hsl(var(--primary)) 0%, transparent 70%)' }} />
-          <div className="fixed bottom-[-10%] left-[30%] w-[600px] h-[600px] rounded-full opacity-10 pointer-events-none" style={{ background: 'radial-gradient(circle, hsl(var(--accent-2)) 0%, transparent 70%)' }} />
-        </>
-      )}
-
-      {/* SVG Scroll Tracking Path - spans full page */}
-      {!isMobile && (
-        <div
-          className="absolute top-0 left-0 w-full pointer-events-none"
-          style={{ height: '100%', zIndex: 1 }}
-        >
-          <SVGScrollPath />
-        </div>
-      )}
-
-      {/* Navigation */}
       <Navigation onNavigate={handleNavigate} />
 
-      {/* Main Content */}
       <main className="relative" style={{ zIndex: 2 }}>
-        <Hero onNavigate={handleNavigate} />
-        <About />
-        <Skills />
-        <Work />
-        <Testimonials />
-        <Blog />
-        <FAQ />
-        <Contact />
+        <Routes>
+          <Route path="/" element={<HomePage onNavigate={handleNavigate} />} />
+          <Route path="/projects/:slug" element={<ProjectPage />} />
+          <Route path="/articles/:slug" element={<ArticlePage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
         <Footer onNavigate={handleNavigate} />
       </main>
 

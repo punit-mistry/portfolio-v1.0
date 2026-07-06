@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
@@ -17,6 +18,9 @@ const NAV_LINKS = [
 ];
 
 export default function Navigation({ onNavigate }: NavigationProps) {
+  const location = useLocation();
+  const routerNavigate = useNavigate();
+  const isHome = location.pathname === '/';
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
@@ -36,6 +40,7 @@ export default function Navigation({ onNavigate }: NavigationProps) {
   }, []);
 
   useEffect(() => {
+    if (!isHome) return;
     const sections = ['about', 'skills', 'work', 'testimonials', 'articles', 'faq', 'contact'];
     const observers: IntersectionObserver[] = [];
 
@@ -55,12 +60,16 @@ export default function Navigation({ onNavigate }: NavigationProps) {
     });
 
     return () => observers.forEach(o => o.disconnect());
-  }, []);
+  }, [isHome]);
 
   const handleNav = useCallback((target: string) => {
-    onNavigate(target);
+    if (isHome) {
+      onNavigate(target);
+    } else {
+      routerNavigate(target);
+    }
     setMobileOpen(false);
-  }, [onNavigate]);
+  }, [isHome, onNavigate, routerNavigate]);
 
   const toggleTheme = () => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
@@ -80,7 +89,7 @@ export default function Navigation({ onNavigate }: NavigationProps) {
         <div className="flex items-center justify-between h-full px-6 lg:px-12 max-w-[1400px] mx-auto">
           {/* Brand */}
           <button
-            onClick={() => handleNav('#hero')}
+            onClick={() => handleNav(isHome ? '#hero' : '/')}
             className="flex items-center justify-center w-9 h-9 rounded-lg transition-all duration-300"
             style={{
               border: '1px solid hsl(var(--border))',
@@ -101,14 +110,14 @@ export default function Navigation({ onNavigate }: NavigationProps) {
                 onClick={() => handleNav(link.target)}
                 className="font-label relative group"
                 style={{
-                  color: activeSection === link.target.slice(1) ? 'hsl(var(--primary))' : 'hsl(var(--muted-foreground))',
+                  color: isHome && activeSection === link.target.slice(1) ? 'hsl(var(--primary))' : 'hsl(var(--muted-foreground))',
                 }}
               >
                 {link.label}
                 <span
                   className="absolute -bottom-1 left-0 h-0.5 transition-all duration-300 ease-out"
                   style={{
-                    width: activeSection === link.target.slice(1) ? '100%' : '0%',
+                    width: isHome && activeSection === link.target.slice(1) ? '100%' : '0%',
                     backgroundColor: 'hsl(var(--primary))',
                   }}
                 />
@@ -118,7 +127,6 @@ export default function Navigation({ onNavigate }: NavigationProps) {
 
           {/* Right side: theme toggle + mobile hamburger */}
           <div className="flex items-center gap-3">
-            {/* Theme Toggle */}
             {mounted && (
               <button
                 onClick={toggleTheme}
@@ -133,7 +141,6 @@ export default function Navigation({ onNavigate }: NavigationProps) {
               </button>
             )}
 
-            {/* Mobile Hamburger */}
             <button
               className="md:hidden flex items-center justify-center w-9 h-9 rounded-lg"
               style={{

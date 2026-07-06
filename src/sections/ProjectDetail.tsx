@@ -168,6 +168,18 @@ function getFeatures(name: string): string[] {
       'Multi-clinic support with staff role management',
       'HIPAA-compliant data handling and encryption',
     ],
+    'Open WA Automations': [
+      'Enterprise-grade landing page showcasing 14 WhatsApp automation capabilities including bulk messaging, AI replies, and CRM sync',
+      'Visual workflow builder section demonstrating drag-drop no-code automation with trigger-condition-action chains',
+      'Live AI chat bot demo embedded on the page, simulating real-time WhatsApp auto-replies with 0.4s response time',
+      'Interactive ROI calculator with dynamic sliders for messages sent and team size, computing hours/money saved in real time',
+      'Industry-specific use case tabs (E-commerce, SaaS, Healthcare, Real Estate, Education, Financial Services) with tailored content',
+      'Pricing section with three-tiered plans (Starter ₹2,499, Professional ₹7,999, Enterprise custom) and live pricing calculator',
+      'Developer-first section with typed REST API, SDK code examples in JS/Python/Go/PHP, and OpenAPI 3.1 spec',
+      'Dashboard mockup with live campaign reports, chat queue, and real-time analytics metrics (delivery, open, conversion rates)',
+      'Integrations showcase with 12+ tool logos (OpenAI, HubSpot, Zapier, Shopify, Stripe, Salesforce, Twilio, etc.)',
+      'Built with Next.js, TypeScript, Tailwind CSS, and Bun — optimized for performance and SEO with full responsive design',
+    ],
   };
   return features[name] || ['Modern responsive design', 'Clean, maintainable codebase', 'Performance optimized', 'SEO friendly'];
 }
