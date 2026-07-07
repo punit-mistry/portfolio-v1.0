@@ -23,7 +23,7 @@ export default function ProjectDetail({ index, onBack }: ProjectDetailProps) {
         <div className="lg:col-span-3">
           {project.image ? (
             <picture>
-              <source srcSet={project.imageWebp} type="image/webp" />
+              {project.imageWebp && <source srcSet={project.imageWebp} type="image/webp" />}
               <source srcSet={project.image} type={project.image.endsWith('.png') ? 'image/png' : 'image/jpeg'} />
               <img
                 src={project.image}
@@ -167,6 +167,14 @@ function getFeatures(name: string): string[] {
       'Medical history tracking and prescription management',
       'Multi-clinic support with staff role management',
       'HIPAA-compliant data handling and encryption',
+    ],
+    'NutriSuite': [
+      'JWT-based authentication with role-based access control (client & admin)',
+      'Client dashboard to view assigned diet plans (PDF), submit weekly updates, and track progress',
+      'Admin dashboard to manage clients, upload/assign diet plans, review updates, and send notes',
+      'Real-time analytics with weight/mood progress charts using Recharts',
+      'File management with secure PDF/image upload (Multer) with type and size validation',
+      'Responsive mobile-first design with dark mode, Framer Motion animations, and shadcn/ui components',
     ],
     'Open WA Automations': [
       'Enterprise-grade landing page showcasing 14 WhatsApp automation capabilities including bulk messaging, AI replies, and CRM sync',

@@ -73,6 +73,17 @@ export const PROJECTS = [
     liveUrl: '#',
     githubUrl: '#',
   },
+  {
+    name: 'NutriSuite',
+    description: 'A comprehensive full-stack diet management platform connecting clients with nutritionists — featuring diet plan management, weekly progress tracking, real-time analytics dashboards, and secure JWT-based authentication.',
+    tech: 'Next.js · TypeScript · Tailwind CSS · MongoDB · Express',
+    image: '/project-nurti-suite.png',
+    imageWebp: '',
+    alt: 'NutriSuite diet management dashboard showing client progress, diet plans, and health analytics',
+    direction: -60,
+    liveUrl: 'https://nutri-suite.vercel.app/',
+    githubUrl: 'https://github.com/punit-mistry/diet-sass',
+  },
 ];
 
 export default function Work() {
@@ -222,7 +233,7 @@ export default function Work() {
                 <div className={`flex items-center ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
                   {project.image ? (
                     <picture>
-                      <source srcSet={project.imageWebp} type="image/webp" />
+                      {project.imageWebp && <source srcSet={project.imageWebp} type="image/webp" />}
                       <source srcSet={project.image} type={project.image.endsWith('.png') ? 'image/png' : 'image/jpeg'} />
                       <img
                         src={project.image}
