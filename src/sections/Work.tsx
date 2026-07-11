@@ -70,8 +70,8 @@ export const PROJECTS = [
     imageWebp: '/project-cli.webp',
     alt: 'Express.js project builder CLI tool showing scaffolding options, middleware configuration, and API endpoint generator interface',
     direction: 60,
-    liveUrl: '#',
-    githubUrl: '#',
+    liveUrl: 'https://express-builder-app.vercel.app/',
+    githubUrl: 'https://github.com/punit-mistry/Express_builder_app',
   },
   {
     name: 'NutriSuite',
@@ -208,6 +208,7 @@ export default function Work() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-cta inline-flex items-center gap-2 transition-colors duration-300 btn-accent"
+                      aria-label={`View live demo of ${project.name}`}
                     >
                       <ExternalLink size={16} />
                       Live Demo
@@ -217,6 +218,7 @@ export default function Work() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-cta inline-flex items-center gap-2 transition-colors duration-300 btn-accent"
+                      aria-label={`View source code of ${project.name} on GitHub`}
                     >
                       <Github size={16} />
                       GitHub
@@ -224,6 +226,7 @@ export default function Work() {
                     <button
                       onClick={() => navigate(`/projects/${project.name.toLowerCase().replace(/\s+/g, '-')}`)}
                       className="font-cta inline-flex items-center gap-2 transition-colors duration-300 btn-accent"
+                      aria-label={`View details of ${project.name}`}
                     >
                       Details <ArrowRight size={16} />
                     </button>
@@ -240,7 +243,9 @@ export default function Work() {
                         alt={project.alt}
                         className="w-full h-auto rounded-2xl object-cover"
                         style={{ aspectRatio: '16/9' }}
-                        loading="lazy"
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                        fetchPriority={i === 0 ? 'high' : 'auto'}
+                        decoding="async"
                       />
                     </picture>
                   ) : (

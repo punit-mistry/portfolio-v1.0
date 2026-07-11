@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 import { PROJECTS } from "./Work";
 
@@ -11,6 +12,20 @@ export default function ProjectDetail({ index, onBack }: ProjectDetailProps) {
 
   return (
     <div className="max-w-[1000px] mx-auto">
+      <Helmet>
+        <title>{project.name} — Punit Mistry</title>
+        <meta name="description" content={project.description} />
+        <meta property="og:title" content={`${project.name} — Punit Mistry`} />
+        <meta property="og:description" content={project.description} />
+        <meta property="og:url" content={`https://punit-mistry.netlify.app/projects/${project.name.toLowerCase().replace(/\s+/g, '-')}`} />
+        <meta property="og:image" content={`https://punit-mistry.netlify.app${project.image}`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${project.name} — Punit Mistry`} />
+        <meta name="twitter:description" content={project.description} />
+        <link rel="canonical" href={`https://punit-mistry.netlify.app/projects/${project.name.toLowerCase().replace(/\s+/g, '-')}`} />
+      </Helmet>
       <button
         onClick={onBack}
         className="font-cta inline-flex items-center gap-2 mb-10 transition-colors duration-300 btn-accent"
@@ -30,6 +45,9 @@ export default function ProjectDetail({ index, onBack }: ProjectDetailProps) {
                 alt={project.alt}
                 className="w-full h-auto rounded-2xl object-cover"
                 style={{ aspectRatio: '16/9' }}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
               />
             </picture>
           ) : (
@@ -69,6 +87,7 @@ export default function ProjectDetail({ index, onBack }: ProjectDetailProps) {
               target="_blank"
               rel="noopener noreferrer"
               className="font-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-xl transition-all duration-300 btn-primary"
+              aria-label={`View live demo of ${project.name}`}
             >
               <ExternalLink size={16} />
               Live Demo
@@ -78,6 +97,7 @@ export default function ProjectDetail({ index, onBack }: ProjectDetailProps) {
               target="_blank"
               rel="noopener noreferrer"
               className="font-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-xl transition-all duration-300 btn-accent"
+              aria-label={`View source code of ${project.name} on GitHub`}
             >
               <Github size={16} />
               Source Code

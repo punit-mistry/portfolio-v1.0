@@ -92,9 +92,7 @@ export default function Contact() {
             lineHeight: 1.6,
           }}
         >
-          I'm currently open to new opportunities and collaborations. Whether
-          you have a project in mind or just want to connect, I'd love to hear
-          from you.
+          Looking for a React, Next.js, or Node.js developer for your next project? I'm currently open to freelance work, collaborations, and full-time opportunities. Let's build something great together.
         </p>
 
         <a

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router';
+import { HelmetProvider } from 'react-helmet-async';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -67,20 +68,22 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen" style={{ backgroundColor: 'hsl(var(--background))' }}>
-      <Navigation onNavigate={handleNavigate} />
+    <HelmetProvider>
+      <div className="relative min-h-screen" style={{ backgroundColor: 'hsl(var(--background))' }}>
+        <Navigation onNavigate={handleNavigate} />
 
-      <main className="relative" style={{ zIndex: 2 }}>
-        <Routes>
-          <Route path="/" element={<HomePage onNavigate={handleNavigate} />} />
-          <Route path="/projects/:slug" element={<ProjectPage />} />
-          <Route path="/articles/:slug" element={<ArticlePage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-        <Footer onNavigate={handleNavigate} />
-      </main>
+        <main id="main-content" role="main" className="relative" style={{ zIndex: 2 }}>
+          <Routes>
+            <Route path="/" element={<HomePage onNavigate={handleNavigate} />} />
+            <Route path="/projects/:slug" element={<ProjectPage />} />
+            <Route path="/articles/:slug" element={<ArticlePage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+          <Footer onNavigate={handleNavigate} />
+        </main>
 
-      <ScrollToTop />
-    </div>
+        <ScrollToTop />
+      </div>
+    </HelmetProvider>
   );
 }

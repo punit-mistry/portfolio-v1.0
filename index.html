@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en" suppressHydrationWarning>
+  <html lang="en" suppressHydrationWarning itemscope itemtype="https://schema.org/WebPage">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Punit Mistry — Full Stack Developer</title>
-    <meta name="description" content="Punit Mistry — Full Stack Developer specializing in React, Node.js, TypeScript, and modern web technologies. Building high-performance digital experiences with code, creativity, and precision." />
-    <meta name="keywords" content="Punit Mistry, Punit Mistry web developer, Full Stack Developer, React Developer, Node.js, TypeScript, Portfolio, Navi Mumbai web developer, freelance web developer, React freelancer" />
-    <meta property="og:title" content="Punit Mistry — Full Stack Developer | React & Node.js" />
-    <meta property="og:description" content="Portfolio of Punit Mistry, a Full Stack Developer building modern, performant web applications with React, Node.js, and TypeScript." />
+    <title>Punit Mistry — Full Stack Developer | React, Next.js, Node.js & Vue.js</title>
+    <meta name="description" content="Punit Mistry — Full Stack Developer specializing in React, Next.js, Vue.js, Node.js, TypeScript, and modern web technologies. Building high-performance digital experiences with code, creativity, and precision. Based in Navi Mumbai, India." />
+    <meta name="keywords" content="Punit Mistry, Punit Mistry web developer, Full Stack Developer, React Developer, Next.js Developer, Vue.js Developer, Node.js Developer, TypeScript, Portfolio, Navi Mumbai web developer, freelance web developer, React freelancer, MERN stack developer, JavaScript developer" />
+    <meta property="og:title" content="Punit Mistry — Full Stack Developer | React, Next.js, Vue.js & Node.js" />
+    <meta property="og:description" content="Portfolio of Punit Mistry, a Full Stack Developer building modern, performant web applications with React, Next.js, Vue.js, Node.js, and TypeScript." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://punit-mistry.netlify.app" />
     <meta property="og:image" content="https://punit-mistry.netlify.app/project-dashboard.jpg" />
@@ -15,13 +15,20 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Punit Mistry — Full Stack Developer" />
-    <meta name="twitter:description" content="Building digital experiences with React, Node.js, and TypeScript." />
+    <meta name="twitter:title" content="Punit Mistry — Full Stack Developer | React, Next.js & Node.js" />
+    <meta name="twitter:description" content="Full Stack Developer specializing in React, Next.js, Vue.js, Node.js, and TypeScript. Building high-performance digital experiences." />
     <link rel="canonical" href="https://punit-mistry.netlify.app" />
     <link rel="alternate" type="application/rss+xml" title="Punit Mistry Blog RSS Feed" href="/feed.xml" />
-    <link rel="dns-prefetch" href="https://plausible.io" />
-    <link rel="dns-prefetch" href="https://wa.me" />
-    <link rel="dns-prefetch" href="https://github.com" />
+    <link rel="alternate" href="https://punit-mistry.netlify.app" hreflang="en-in" />
+    <link rel="alternate" href="https://punit-mistry.netlify.app" hreflang="en" />
+    <link rel="preconnect" href="https://plausible.io" />
+    <link rel="preconnect" href="https://wa.me" />
+    <link rel="preconnect" href="https://github.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preload" href="/project-dashboard.jpg" as="image" fetchpriority="high" />
+    <link rel="preload" href="/src/index.css" as="style" />
+    <link rel="modulepreload" href="/src/main.tsx" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -34,7 +41,7 @@
         "https://www.linkedin.com/in/punit-mistry-404ba2220",
         "https://www.instagram.com/punitmistryy"
       ],
-      "knowsAbout": ["React", "Node.js", "TypeScript", "JavaScript", "Web Development", "Frontend", "Backend"]
+      "knowsAbout": ["React", "Next.js", "Vue.js", "Node.js", "TypeScript", "JavaScript", "Web Development", "Frontend", "Backend", "MongoDB", "Express", "Tailwind CSS"]
     }
     </script>
     <script type="application/ld+json">
@@ -43,7 +50,7 @@
       "@type": "WebSite",
       "name": "Punit Mistry — Full Stack Developer",
       "url": "https://punit-mistry.netlify.app",
-      "description": "Portfolio showcasing full stack development projects with React, Node.js, and modern web technologies."
+      "description": "Portfolio showcasing full stack development projects with React, Next.js, Vue.js, Node.js, and modern web technologies."
     }
     </script>
     <script type="application/ld+json">
@@ -75,8 +82,8 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://punit-mistry.netlify.app" },
-        { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://punit-mistry.netlify.app/#work" },
-        { "@type": "ListItem", "position": 3, "name": "Articles", "item": "https://punit-mistry.netlify.app/#articles" },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://punit-mistry.netlify.app/projects/admin-dashboard" },
+        { "@type": "ListItem", "position": 3, "name": "Articles", "item": "https://punit-mistry.netlify.app/articles/building-nutrisuite-diet-management-platform" },
         { "@type": "ListItem", "position": 4, "name": "Contact", "item": "https://punit-mistry.netlify.app/#contact" }
       ]
     }
@@ -125,6 +132,22 @@
           "operatingSystem": "Web",
           "description": "A modern clinic management platform for healthcare providers to manage appointments, patient records, and medical documentation efficiently.",
           "url": "https://orange-clinic.vercel.app/"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Open WA Automations",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "description": "An enterprise-grade WhatsApp automation platform with AI auto-replies, bulk messaging, CRM integrations, and real-time analytics.",
+          "url": "https://punit-mistry.netlify.app/projects/open-wa-automations"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "NutriSuite",
+          "applicationCategory": "HealthApplication",
+          "operatingSystem": "Web",
+          "description": "A comprehensive full-stack diet management platform with client and admin dashboards, diet plan management, and real-time analytics.",
+          "url": "https://punit-mistry.netlify.app/projects/nutri-suite"
         }
       ]
     }
@@ -137,13 +160,16 @@
         } catch(e) {}
       })();
     </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <script defer data-domain="punit-mistry.netlify.app" src="https://plausible.io/js/script.js"></script>
   </head>
   <body>
+    <a href="#main-content" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:8px 16px;background:hsl(var(--primary));color:#fff;font-size:14px;text-decoration:none" onfocus="this.style.left='16px'" onblur="this.style.left='-9999px'">Skip to main content</a>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

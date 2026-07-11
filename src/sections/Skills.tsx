@@ -13,7 +13,7 @@ const SKILLS = [
   {
     icon: Code2,
     name: 'React & Next.js',
-    items: ['React', 'Next.js', 'Vue', 'TypeScript', 'Tailwind CSS', 'HTML/CSS'],
+    items: ['React', 'Next.js', 'Vue.js', 'TypeScript', 'Tailwind CSS', 'HTML/CSS'],
   },
   {
     icon: Server,

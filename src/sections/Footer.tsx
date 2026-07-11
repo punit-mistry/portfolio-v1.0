@@ -45,7 +45,7 @@ export default function Footer({ onNavigate }: FooterProps) {
           className="font-mono text-sm"
           style={{ color: "hsl(var(--muted-foreground))" }}
         >
-          Built with React &middot; GSAP &middot; Three.js
+          React &middot; TypeScript &middot; Node.js &middot; Full Stack Developer
         </span>
 
         <button

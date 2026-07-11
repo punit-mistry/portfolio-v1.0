@@ -19,9 +19,13 @@ export default defineConfig({
       output: {
         manualChunks: {
           three: ['three'],
-          vendor: ['react', 'react-dom', 'gsap'],
+          vendor: ['react', 'react-dom', 'react-router', 'react-helmet-async'],
+          gsap: ['gsap'],
+          lenis: ['lenis'],
+          icons: ['lucide-react'],
         },
       },
     },
+    chunkSizeWarningLimit: 600,
   },
 });

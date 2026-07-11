@@ -107,7 +107,7 @@ export default function About() {
               className="text-base mb-5"
               style={{ opacity: 0, color: 'hsl(var(--muted-foreground))', lineHeight: 1.65 }}
             >
-              I'm Punit Mistry, a Full Stack Developer who finds joy in the dynamic world of technology. I navigate both frontend and backend domains, building applications that are performant, accessible, and delightful to use.
+              I'm Punit Mistry, a Full Stack Developer from Navi Mumbai, India, specializing in React, Next.js, Vue.js, Node.js, and TypeScript. I build performant, accessible, and scalable web applications — from landing pages to full-stack SaaS platforms.
             </p>
 
             <p
@@ -115,7 +115,7 @@ export default function About() {
               className="text-base mb-8"
               style={{ opacity: 0, color: 'hsl(var(--muted-foreground))', lineHeight: 1.65 }}
             >
-              Beyond coding, I'm passionate about gaming, exploring new destinations, and discovering inspiration across the internet. I currently contribute as a Frontend Developer, crafting interfaces that balance aesthetics with functionality.
+              With expertise across the MERN stack (MongoDB, Express, React, Node.js) and modern frameworks like Next.js and Vue.js, I deliver end-to-end solutions that balance aesthetics with functionality. I'm currently available for freelance projects and collaborations.
             </p>
 
             <div

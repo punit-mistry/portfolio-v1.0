@@ -189,7 +189,7 @@ export default function Hero({ onNavigate }: HeroProps) {
             lineHeight: 1.6,
           }}
         >
-          Building digital experiences with code, creativity, and precision.
+          React &amp; Next.js developer building high-performance web applications with modern JavaScript, TypeScript, and Node.js.
         </p>
 
         {/* CTA Buttons */}

@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { ArrowLeft, Calendar } from "lucide-react";
 
 interface Article {
@@ -19,6 +20,22 @@ export default function BlogDetail({
 }) {
   return (
     <article className="max-w-3xl mx-auto">
+      <Helmet>
+        <title>{article.title} — Punit Mistry</title>
+        <meta name="description" content={article.excerpt} />
+        <meta name="keywords" content={article.tags.join(", ")} />
+        <meta property="og:title" content={`${article.title} — Punit Mistry`} />
+        <meta property="og:description" content={article.excerpt} />
+        <meta property="og:type" content="article" />
+        <meta property="og:url" content={`https://punit-mistry.netlify.app/articles/${article.id}`} />
+        <meta property="og:image" content="https://punit-mistry.netlify.app/project-dashboard.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${article.title} — Punit Mistry`} />
+        <meta name="twitter:description" content={article.excerpt} />
+        <link rel="canonical" href={`https://punit-mistry.netlify.app/articles/${article.id}`} />
+      </Helmet>
       <script type="application/ld+json">
         {JSON.stringify({
           "@context": "https://schema.org",
