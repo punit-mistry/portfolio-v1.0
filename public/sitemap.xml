@@ -1,79 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://punit-mistry.netlify.app/</loc>
+    <loc>https://punit-dev.vercel.app/</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://punit-mistry.netlify.app/projects/admin-dashboard</loc>
+    <loc>https://punit-dev.vercel.app/projects/admin-dashboard</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://punit-mistry.netlify.app/projects/whatsapp-business-bot</loc>
+    <loc>https://punit-dev.vercel.app/projects/whatsapp-business-bot</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://punit-mistry.netlify.app/projects/express-builder</loc>
+    <loc>https://punit-dev.vercel.app/projects/express-builder</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://punit-mistry.netlify.app/projects/healthy-e-living</loc>
+    <loc>https://punit-dev.vercel.app/projects/healthy-e-living</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://punit-mistry.netlify.app/projects/orange-clinic</loc>
+    <loc>https://punit-dev.vercel.app/projects/orange-clinic</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://punit-mistry.netlify.app/projects/open-wa-automations</loc>
+    <loc>https://punit-dev.vercel.app/projects/open-wa-automations</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://punit-mistry.netlify.app/projects/nutri-suite</loc>
+    <loc>https://punit-dev.vercel.app/projects/nutrisuite</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://punit-mistry.netlify.app/articles/vue-to-nextjs-migration-table-performance</loc>
+    <loc>https://punit-dev.vercel.app/articles/vue-to-nextjs-migration-table-performance</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://punit-mistry.netlify.app/articles/building-nutrisuite-diet-management-platform</loc>
+    <loc>https://punit-dev.vercel.app/articles/building-nutrisuite-diet-management-platform</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://punit-mistry.netlify.app/articles/building-real-time-admin-dashboard</loc>
+    <loc>https://punit-dev.vercel.app/articles/building-real-time-admin-dashboard</loc>
     <lastmod>2026-05-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://punit-mistry.netlify.app/articles/whatsapp-business-bot-nodejs</loc>
+    <loc>https://punit-dev.vercel.app/articles/whatsapp-business-bot-nodejs</loc>
     <lastmod>2026-04-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://punit-mistry.netlify.app/articles/scaffolding-express-apps-cli-generator</loc>
+    <loc>https://punit-dev.vercel.app/articles/scaffolding-express-apps-cli-generator</loc>
     <lastmod>2026-04-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

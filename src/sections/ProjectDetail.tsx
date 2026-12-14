@@ -17,14 +17,15 @@ export default function ProjectDetail({ index, onBack }: ProjectDetailProps) {
         <meta name="description" content={project.description} />
         <meta property="og:title" content={`${project.name} — Punit Mistry`} />
         <meta property="og:description" content={project.description} />
-        <meta property="og:url" content={`https://punit-mistry.netlify.app/projects/${project.name.toLowerCase().replace(/\s+/g, '-')}`} />
-        <meta property="og:image" content={`https://punit-mistry.netlify.app${project.image}`} />
+        <meta property="og:url" content={`https://punit-dev.vercel.app/projects/${project.name.toLowerCase().replace(/\s+/g, '-')}`} />
+        <meta property="og:image" content={`https://punit-dev.vercel.app/og/projects/${project.name.toLowerCase().replace(/\s+/g, '-')}.jpg`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`${project.name} — Punit Mistry`} />
         <meta name="twitter:description" content={project.description} />
-        <link rel="canonical" href={`https://punit-mistry.netlify.app/projects/${project.name.toLowerCase().replace(/\s+/g, '-')}`} />
+        <meta name="twitter:image" content={`https://punit-dev.vercel.app/og/projects/${project.name.toLowerCase().replace(/\s+/g, '-')}.jpg`} />
+        <link rel="canonical" href={`https://punit-dev.vercel.app/projects/${project.name.toLowerCase().replace(/\s+/g, '-')}`} />
       </Helmet>
       <button
         onClick={onBack}

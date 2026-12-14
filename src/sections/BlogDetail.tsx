@@ -203,14 +203,16 @@ export default function BlogDetail({
         <meta property="og:title" content={`${article.title} — Punit Mistry`} />
         <meta property="og:description" content={article.excerpt} />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content={`https://punit-mistry.netlify.app/articles/${article.id}`} />
-        <meta property="og:image" content="https://punit-mistry.netlify.app/project-dashboard.jpg" />
+        <meta property="og:url" content={`https://punit-dev.vercel.app/articles/${article.id}`} />
+        <meta property="og:image" content={`https://punit-dev.vercel.app/og/articles/${article.id}.png`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={article.title} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`${article.title} — Punit Mistry`} />
         <meta name="twitter:description" content={article.excerpt} />
-        <link rel="canonical" href={`https://punit-mistry.netlify.app/articles/${article.id}`} />
+        <meta name="twitter:image" content={`https://punit-dev.vercel.app/og/articles/${article.id}.png`} />
+        <link rel="canonical" href={`https://punit-dev.vercel.app/articles/${article.id}`} />
       </Helmet>
       <script type="application/ld+json">
         {JSON.stringify({
@@ -222,9 +224,9 @@ export default function BlogDetail({
           "author": {
             "@type": "Person",
             "name": "Punit Mistry",
-            "url": "https://punit-mistry.netlify.app"
+            "url": "https://punit-dev.vercel.app"
           },
-          "url": `https://punit-mistry.netlify.app/articles/${article.id}`,
+          "url": `https://punit-dev.vercel.app/articles/${article.id}`,
           "keywords": article.tags.join(", ")
         })}
       </script>

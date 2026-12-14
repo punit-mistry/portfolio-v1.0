@@ -29,12 +29,11 @@
   [headers.values]
     Cache-Control = "public, max-age=86400"
 
+# The site now lives on Vercel. Every Netlify URL is forwarded there, path kept
+# (:splat). 302 while testing; switch to 301 once the redirect is confirmed.
+# Keep the Netlify site deployed: deleting it would break these redirects.
 [[redirects]]
-  from = "/articles/*"
-  to = "/"
-  status = 200
-
-[[redirects]]
-  from = "/projects/*"
-  to = "/"
-  status = 200
+  from = "/*"
+  to = "https://punit-dev.vercel.app/:splat"
+  status = 302
+  force = true
