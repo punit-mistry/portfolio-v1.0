@@ -7,8 +7,21 @@ interface Article {
   excerpt: string;
   content: string;
   date: string;
+  isoDate?: string;
   readTime: string;
   tags: string[];
+}
+
+function renderInline(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
+      <strong key={i} style={{ color: "hsl(var(--foreground))" }}>
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
+  );
 }
 
 export default function BlogDetail({
@@ -42,7 +55,7 @@ export default function BlogDetail({
           "@type": "Article",
           "headline": article.title,
           "description": article.excerpt,
-          "datePublished": article.date,
+          "datePublished": article.isoDate ?? article.date,
           "author": {
             "@type": "Person",
             "name": "Punit Mistry",
@@ -108,15 +121,49 @@ export default function BlogDetail({
             return (
               <ul key={i} className="list-disc pl-5 mb-4 space-y-1.5">
                 {trimmed.split("\n").map((line, j) => (
-                  <li key={j}>{line.replace("- ", "")}</li>
+                  <li key={j}>{renderInline(line.replace("- ", ""))}</li>
                 ))}
               </ul>
             );
           }
 
+          if (trimmed.startsWith("|")) {
+            const rows = trimmed
+              .split("\n")
+              .filter((line) => !/^\|[\s|-]+\|$/.test(line.trim()))
+              .map((line) => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim()));
+            const [head, ...body] = rows;
+            return (
+              <div key={i} className="overflow-x-auto mb-6">
+                <table className="w-full text-left text-sm border-collapse">
+                  <thead>
+                    <tr>
+                      {head.map((cell, j) => (
+                        <th key={j} className="p-3 font-heading" style={{ color: "hsl(var(--foreground))", borderBottom: "1px solid hsl(var(--border))" }}>
+                          {cell}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {body.map((row, r) => (
+                      <tr key={r}>
+                        {row.map((cell, j) => (
+                          <td key={j} className="p-3" style={{ borderBottom: "1px solid hsl(var(--border))" }}>
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          }
+
           return (
             <p key={i} className="mb-4 text-base">
-              {trimmed}
+              {renderInline(trimmed)}
             </p>
           );
         })}
