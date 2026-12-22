@@ -49,6 +49,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://punit-dev.vercel.app/articles/why-everyone-should-learn-llms-agentic-ai</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://punit-dev.vercel.app/articles/vue-to-nextjs-migration-table-performance</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
