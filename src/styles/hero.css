@@ -1,0 +1,63 @@
+/* The opening sequence. Without JavaScript, or with motion off, .stage is a
+   normal one-screen hero; html.story gives it the extra scroll length. */
+.stage { position: relative; height: 100svh; min-height: 34rem; background: radial-gradient(90% 70% at 50% 42%, color-mix(in srgb, var(--fg) 9%, var(--bg)), var(--bg) 75%); }
+.story .stage { height: 430svh; }
+.stage-pin { position: relative; height: 100svh; min-height: 34rem; overflow: clip; --u: min(3.45vw, 6.4svh); --word: min(20.6vw, 37svh); }
+.story .stage-pin { position: sticky; top: 0; }
+
+.word { position: absolute; font-size: var(--word); font-weight: 640; line-height: .74; letter-spacing: -.048em; text-transform: uppercase; white-space: nowrap; }
+.word-a { z-index: 1; left: calc(var(--margin) - .05em); top: calc(5.4rem + 3svh); }
+.word-b { z-index: 3; right: var(--margin); bottom: calc(8.2rem + 1.5svh); }
+.sculpture { overflow: visible; display: block; }
+.stage-pin .sculpture { position: absolute; z-index: 2; left: 74.5%; top: 39%; width: calc(var(--u) * 20); height: calc(var(--u) * 14); translate: -50% -50%; }
+.stage-gl { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+[data-renderer='webgl'] .stage-gl { opacity: 1; }
+[data-renderer='webgl'] .sculpture { visibility: hidden; }
+
+.hero-foot { position: absolute; z-index: 4; inset: auto 0 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; padding-bottom: max(1.6rem, env(safe-area-inset-bottom)); }
+.hero-foot p { font-size: clamp(1.15rem, 1.5vw, 1.45rem); line-height: 1.25; letter-spacing: -.02em; max-width: 25ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+.stage-story { display: none; }
+.story .stage-story { display: block; }
+.stage-story > * { position: absolute; }
+.beat { z-index: 5; letter-spacing: -.045em; line-height: 1; font-weight: 520; }
+.beat-1 { left: var(--margin); bottom: 7svh; font-size: clamp(2.2rem, 5.6vw, 6rem); }
+.beat-2 { left: 0; right: 0; bottom: 4.6svh; text-align: center; font-size: clamp(1.25rem, 2.1vw, 2rem); letter-spacing: -.03em; padding-inline: var(--margin); visibility: hidden; }
+.beat-1 { visibility: hidden; }
+.tiers { inset: 0; z-index: 5; pointer-events: none; }
+.tier { position: absolute; visibility: hidden; display: grid; line-height: 1.35; }
+.tier strong { font-size: 1.25rem; font-weight: 560; letter-spacing: -.02em; }
+.tier span { font: 400 .85rem/1.5 var(--mono); color: var(--muted); }
+.tier-0 { left: var(--margin); top: 22svh; }
+.tier-1 { right: var(--margin); bottom: 12svh; }
+.tier-2 { right: var(--margin); top: 22svh; }
+.leads { inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+.leads line { stroke: var(--accent-text); stroke-width: 1; opacity: 0; }
+.stage-shot { z-index: 3; top: 0; left: 0; transform-origin: 0 0; visibility: hidden; overflow: hidden; }
+.stage-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; max-width: none; display: block; }
+.stage-tag { z-index: 6; left: var(--margin); bottom: 2rem; max-width: calc(100% - 2 * var(--margin)); padding: .8rem 1.1rem; background: #1b231d; color: #fdf1dc; font-size: 1rem; line-height: 1.35; visibility: hidden; }
+.stage-tag b { font-weight: 600; margin-right: .35em; }
+
+@media (max-width: 767px) {
+  .story .stage { height: 340svh; }
+  .stage-pin { --u: min(6vw, 4.2svh); --word: min(22.6vw, 19svh); }
+  .word-a { top: calc(4.6rem + 3svh); }
+  .word-b { bottom: calc(16.5rem + 1.5svh); }
+  .stage-pin .sculpture { left: 50%; top: calc(50% - 5.2rem); }
+  .hero-foot { flex-direction: column; align-items: stretch; gap: 1.1rem; }
+  .hero-foot p { max-width: none; }
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-actions .magnetic { grid-column: 1 / -1; }
+  .hero-actions .magnetic .btn { flex: 1; }
+  .hero-actions .btn { padding-inline: .6rem; }
+  .hero-actions .btn-quiet { border-color: var(--line); }
+  .leads { display: none; }
+  .tier-0 { top: 13svh; }
+  .tier-1 { top: 13svh; bottom: auto; }
+  .tier-1 { right: var(--margin); text-align: right; }
+  .tier-0, .tier-1 { max-width: 44vw; }
+  .tier-2 { top: auto; right: auto; left: var(--margin); bottom: 25svh; }
+  .tier strong { font-size: 1.1rem; }
+  .tier span { font-size: .78rem; }
+}

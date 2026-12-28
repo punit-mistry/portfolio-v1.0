@@ -1,31 +1,14 @@
-import path from "path"
-import react from "@vitejs/plugin-react"
-import { defineConfig } from "vite"
-import { inspectAttr } from 'kimi-plugin-inspect-react'
+import path from 'path';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/',
-  plugins: [inspectAttr(), react()],
-  server: {
-    port: 3000,
-  },
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-  },
+  worker: { format: 'es' },
+  plugins: [react()],
+  server: { port: 3000 },
+  resolve: { alias: { '@': path.resolve(__dirname, './src') } },
   build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          three: ['three'],
-          vendor: ['react', 'react-dom', 'react-router', 'react-helmet-async'],
-          gsap: ['gsap'],
-          lenis: ['lenis'],
-          icons: ['lucide-react'],
-        },
-      },
-    },
-    chunkSizeWarningLimit: 600,
+    // three.js is a lazy chunk that only capable desktops download.
+    chunkSizeWarningLimit: 800,
   },
 });

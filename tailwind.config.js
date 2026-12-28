@@ -1,7 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ["class"],
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  // src/components/ui is an unused shadcn kit. Drop the exclusion when you use it.
+  content: ['./index.html', './src/**/*.{ts,tsx}', '!./src/components/ui/**'],
   theme: {
     extend: {
       colors: {
