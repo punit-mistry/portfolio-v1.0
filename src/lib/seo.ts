@@ -23,7 +23,7 @@ const person = {
   ...me,
   jobTitle: SITE.role,
   email: `mailto:${SITE.email}`,
-  address: { '@type': 'PostalAddress', addressLocality: 'Navi Mumbai', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', addressCountry: 'IN' },
   sameAs: SOCIALS.map((s) => s.href),
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Nagindas Khandwala College' },
   knowsAbout: ['React', 'Next.js', 'Vue.js', 'Node.js', 'TypeScript', 'JavaScript', 'Express', 'MongoDB', 'Tailwind CSS', 'GSAP', 'Three.js'],

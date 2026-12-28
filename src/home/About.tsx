@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { useGsap, type GsapKit } from '@/lib/gsap';
 import { AnimatedLink } from '@/lib/navigation';
 
-const STORY = 'I’m Punit, a full-stack developer from Navi Mumbai. I spend most days on software that people keep open from nine to six: dashboards, dense tables, internal tools. Nobody writes home about a table. They do notice when two thousand rows scroll without a stutter, and that is the part of the job I like best.';
+const STORY = 'I’m Punit, a full-stack developer from Mumbai. I spend most days on software that people keep open from nine to six: dashboards, dense tables, internal tools. Nobody writes home about a table. They do notice when two thousand rows scroll without a stutter, and that is the part of the job I like best.';
 
 const setup = ({ gsap, ScrollTrigger }: GsapKit, root: HTMLElement) => {
   // Classes rather than tweened colours, so a theme switch mid-scroll stays correct.

@@ -5,7 +5,7 @@ type Block =
   | { t: 'h2'; text: string; id: string }
   | { t: 'h3'; text: string; id: string }
   | { t: 'p' | 'pull'; text: string }
-  | { t: 'ul'; items: string[] }
+  | { t: 'ul' | 'check'; items: string[] }
   | { t: 'table'; head: string[]; rows: string[][] }
   | { t: 'code'; lang: string; text: string };
 
@@ -28,6 +28,7 @@ export function parse(md: string): Block[] {
     }
     if (c.startsWith('### ')) return { t: 'h3', text: c.slice(4), id: unique(slugify(c.slice(4))) };
     if (c.startsWith('## ')) return { t: 'h2', text: c.slice(3), id: unique(slugify(c.slice(3))) };
+    if (c.startsWith('- [ ] ')) return { t: 'check', items: c.split('\n').map((l) => l.replace(/^- \[ \] /, '')) };
     if (c.startsWith('- ')) return { t: 'ul', items: c.split('\n').map((l) => l.replace(/^- /, '')) };
     if (c.startsWith('|')) {
       const [head, , ...rows] = c.split('\n').map(cells);
@@ -83,13 +84,14 @@ export function Prose({ blocks }: { blocks: Block[] }) {
       case 'h2': return <h2 key={i} id={b.id}>{b.text}</h2>;
       case 'h3': return <h3 key={i} id={b.id}>{b.text}</h3>;
       case 'ul': return <ul key={i}>{b.items.map((x, j) => <li key={j}>{inline(x)}</li>)}</ul>;
+      case 'check': return <ul key={i} className="check">{b.items.map((x) => <li key={x}><label><input type="checkbox" /> <span>{inline(x)}</span></label></li>)}</ul>;
       case 'pull': return <p key={i} className="pull">{b.text}</p>;
       case 'code': return <CodeBlock key={i} lang={b.lang} text={b.text} />;
       case 'table': return (
         <div key={i} className="table-scroll" tabIndex={0} role="region" aria-label="Comparison table">
           <table>
             <thead><tr>{b.head.map((h, j) => (h ? <th key={j} scope="col">{h}</th> : <td key={j} />))}</tr></thead>
-            <tbody>{b.rows.map((r, j) => <tr key={j}>{r.map((c, k) => (k ? <td key={k}>{c}</td> : <th key={k} scope="row">{c}</th>))}</tr>)}</tbody>
+            <tbody>{b.rows.map((r, j) => <tr key={j}>{r.map((c, k) => (k ? <td key={k}>{inline(c)}</td> : <th key={k} scope="row">{inline(c)}</th>))}</tr>)}</tbody>
           </table>
         </div>
       );

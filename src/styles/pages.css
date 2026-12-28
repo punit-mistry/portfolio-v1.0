@@ -85,6 +85,11 @@
 .prose ul li { position: relative; padding-left: 1.5em; }
 .prose ul li + li { margin-top: .5em; }
 .prose ul li::before { content: '' / ''; position: absolute; left: 0; top: .68em; width: .5em; height: .5em; background: var(--accent-text); clip-path: polygon(0 0, 100% 0, 60% 100%, 0 100%); }
+.prose .check li { padding-left: 0; }
+.prose .check li::before { content: none; }
+.prose .check label { display: flex; gap: .75em; align-items: center; min-height: 2.2rem; cursor: pointer; }
+.prose .check input { width: 1.15em; height: 1.15em; flex: none; accent-color: var(--accent-text); }
+.prose .check input:checked + span { color: var(--muted); }
 .prose .pull { font: 400 1.62em/1.2 var(--serif); letter-spacing: -.01em; margin-block: 1.5em; padding-left: 1.1rem; border-left: 2px solid var(--accent-text); }
 .prose a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--accent-text); }
 .prose :not(pre) > code { font: 400 .88em var(--mono); background: var(--surface); padding: .1em .35em; }
