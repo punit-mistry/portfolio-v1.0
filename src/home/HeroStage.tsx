@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { MagneticButton, Arrow, Roll } from '@/components/ui-bits';
 import { SculptureSvg } from '@/components/SculptureSvg';
+import { TILT_EVENT, TiltButton } from '@/components/TiltButton';
 import { FEATURED } from '@/data/projects';
 import { SITE } from '@/data/site';
 import { AnimatedLink } from '@/lib/navigation';
@@ -154,6 +155,11 @@ export function HeroStage() {
       tilt.ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
       queue();
     };
+    // iOS ignores listeners added before permission, so add it again once allowed.
+    const onAllowed = () => {
+      removeEventListener('deviceorientation', onTurn);
+      addEventListener('deviceorientation', onTurn);
+    };
     const size = new ResizeObserver(() => { measure(); queue(); });
     size.observe(pin);
     const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; queue(); });
@@ -166,6 +172,7 @@ export function HeroStage() {
     } else {
       addEventListener('pointermove', onPointer, { passive: true });
       if (matchMedia('(pointer: coarse)').matches) addEventListener('deviceorientation', onTurn);
+      addEventListener(TILT_EVENT, onAllowed);
       loadGsap().then(({ gsap }) => {
         if (dead) return;
         ctx = gsap.context(() => {
@@ -227,6 +234,7 @@ export function HeroStage() {
       removeEventListener('load', schedule);
       removeEventListener('pointermove', onPointer);
       removeEventListener('deviceorientation', onTurn);
+      removeEventListener(TILT_EVENT, onAllowed);
       size.disconnect();
       seen.disconnect();
       ctx?.revert();
@@ -247,6 +255,7 @@ export function HeroStage() {
         <canvas key={String(reduced)} ref={canvas} className="stage-gl" aria-hidden="true" />
 
         <div className="hero-foot wrap">
+          {!reduced && <TiltButton />}
           <p>Full-stack developer building fast, <em>expressive</em> digital products.</p>
           <div className="hero-actions">
             <MagneticButton><AnimatedLink to="/#work" className="btn btn-primary"><Roll>Explore my work</Roll> <Arrow dir="down" /></AnimatedLink></MagneticButton>
