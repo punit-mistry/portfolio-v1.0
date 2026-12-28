@@ -2,13 +2,13 @@ export const SITE = {
   url: 'https://punit-dev.vercel.app',
   name: 'Punit Mistry',
   role: 'Full Stack Developer',
-  location: 'Navi Mumbai, India',
+  location: 'Mumbai, India',
   email: 'punitmistr@gmail.com',
   phone: '+918286075880',
   resume: '/resume.pdf',
   title: 'Punit Mistry — Full Stack Developer | React, Next.js, Node.js & Vue.js',
   description:
-    'Punit Mistry is a full stack developer in Navi Mumbai building fast, expressive digital products with React, Next.js, Vue.js, Node.js and TypeScript.',
+    'Punit Mistry is a full stack developer in Mumbai building fast, expressive digital products with React, Next.js, Vue.js, Node.js and TypeScript.',
 } as const;
 
 export const SOCIALS = [
