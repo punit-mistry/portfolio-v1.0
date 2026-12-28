@@ -15,6 +15,16 @@ export interface ArticleMeta {
 
 export const ARTICLES: ArticleMeta[] = [
   {
+    id: "ai-generated-code-website-security-audit-checklist",
+    title: "AI Can Build Your Website in Minutes. But Who's Checking Its Security?",
+    excerpt: "AI coding tools are helping developers build faster, but security reviews are often overlooked. Follow this practical 15-day website security checklist to protect your applications.",
+    date: "December 28, 2026",
+    isoDate: "2026-12-28",
+    readTime: "7 min read",
+    category: "Cybersecurity",
+    tags: ["Cybersecurity","AI","Web Development","Security Checklist","Authorization","Claude Code"],
+  },
+  {
     id: "why-everyone-should-learn-llms-agentic-ai",
     title: "Why Everyone Should Learn About LLMs and Agentic AI",
     excerpt: "AI has moved from chatbots that answer questions to agents that actually get work done. Here is why understanding LLMs and Agentic AI is becoming a basic skill for everyone, not just developers.",
